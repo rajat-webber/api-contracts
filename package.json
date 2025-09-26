@@ -1,6 +1,6 @@
 {
   "name": "@webberec/api-contracts",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Shared TypeScript types and utilities for API contracts across microservices with Joi validation",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

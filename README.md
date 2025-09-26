@@ -565,8 +565,11 @@ app.listen(3000, () => {
 ```
 ## Changelog
 
+### v1.0.2
+- Update version
+
 ### v1.0.1
-- Remove pagination form Generic ApiResponse
+- Remove pagination from Generic ApiResponse
 
 ### v1.0.0
 - Initial release
