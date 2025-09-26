@@ -1,0 +1,45 @@
+/**
+ * Standard error codes for consistent error handling across microservices
+ */
+export enum ErrorCode {
+  // Validation Errors
+  VALIDATION_ERROR = 400,
+  INVALID_INPUT = 400,
+  MISSING_REQUIRED_FIELD = 400,
+
+  // Authentication & Authorization
+  UNAUTHORIZED = 401,
+  FORBIDDEN = 403,
+  INVALID_TOKEN = 401,
+  EXPIRED_TOKEN = 401,
+  INSUFFICIENT_PERMISSIONS = 403,
+
+  // Resource Errors
+  NOT_FOUND = 404,
+  ALREADY_EXISTS = 409,
+  CONFLICT = 409,
+  GONE = 410,
+
+  // Request Errors
+  BAD_REQUEST = 400,
+  METHOD_NOT_ALLOWED = 405,
+  UNSUPPORTED_MEDIA_TYPE = 415,
+  REQUEST_TOO_LARGE = 413,
+
+  // Rate Limiting
+  RATE_LIMIT_EXCEEDED = 429,
+  QUOTA_EXCEEDED = 429,
+
+  // Server Errors
+  INTERNAL_ERROR = 500,
+  SERVICE_UNAVAILABLE = 503,
+  DATABASE_ERROR = 500,
+  EXTERNAL_SERVICE_ERROR = 502,
+  TIMEOUT = 504,
+
+  // Business Logic Errors
+  BUSINESS_RULE_VIOLATION = 422,
+  INSUFFICIENT_BALANCE = 422,
+  OPERATION_NOT_ALLOWED = 422,
+  RESOURCE_LOCKED = 423,
+}
