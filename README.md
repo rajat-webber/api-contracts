@@ -139,8 +139,8 @@ interface PaginatedResponse<T = unknown> {
   status: 'success';
   data: T[];
   message?: string;
+  pagination: PaginationMeta;
   meta: {
-    pagination: PaginationMeta;
     timestamp?: string;
     requestId?: string;
     [key: string]: unknown;
@@ -354,15 +354,15 @@ HttpStatusHelper.isError(400);        // true
     { "id": "1", "name": "User 1" },
     { "id": "2", "name": "User 2" }
   ],
-  "meta": {
-    "pagination": {
+  "pagination": {
       "page": 1,
       "limit": 10,
       "total": 25,
       "totalPages": 3,
       "hasNext": true,
       "hasPrev": false
-    },
+  },
+  "meta": {
     "timestamp": "2025-09-26T15:30:00Z"
   }
 }
@@ -527,8 +527,8 @@ app.get('/api/users', async (req: GetUsersRequest, res: express.Response<Paginat
     status: 'success',
     data: paginatedUsers,
     message: search ? `Found ${total} users matching "${search}"` : undefined,
+    pagination,
     meta: {
-      pagination,
       timestamp: new Date().toISOString()
     }
   };
@@ -564,6 +564,9 @@ app.listen(3000, () => {
 });
 ```
 ## Changelog
+
+### v1.0.1
+- Remove pagination form Generic ApiResponse
 
 ### v1.0.0
 - Initial release

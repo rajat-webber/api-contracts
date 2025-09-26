@@ -18,6 +18,7 @@ export interface ApiResponse<T = unknown> {
   status: 'success';
   data: T;
   message?: string;
+  pagination?: PaginationMeta;
   meta?: {
     timestamp?: string;
     requestId?: string;
@@ -33,8 +34,8 @@ export interface PaginatedResponse<T = unknown> {
   status: 'success';
   data: T[];
   message?: string;
+  pagination: PaginationMeta;
   meta: {
-    pagination: PaginationMeta;
     timestamp?: string;
     requestId?: string;
     [key: string]: unknown;
