@@ -1,7 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { ApiErrorResponse } from '../types/error';
 import { ErrorCode } from '../enums/errorCodes';
-import { HttpStatus } from '../enums/httpStatus';
 
 /**
  * Global error handler middleware
@@ -15,7 +14,7 @@ export function errorHandler(
 //   console.error('[Error Handler]:', err);
 
   if (err.code && err.message) {
-    const status = typeof err.code === 'number' ? err.code : HttpStatus.INTERNAL_ERROR;
+    const status = typeof err.code === 'number' ? err.code : ErrorCode.INTERNAL_ERROR;
     const response: ApiErrorResponse = {
       code: err.code,
       status: 'error',
@@ -31,7 +30,7 @@ export function errorHandler(
     message: 'An unexpected error occurred',
     errors: [err.message || 'Unknown error']
   };
-  return res.status(HttpStatus.INTERNAL_ERROR).json(response);
+  return res.status(ErrorCode.INTERNAL_ERROR).json(response);
 }
 
 /**
@@ -60,7 +59,7 @@ export class AppError extends Error {
  * 404 Not Found handler
  */
 export function notFoundHandler(req: Request, res: Response<ApiErrorResponse>) {
-  res.status(HttpStatus.NOT_FOUND).json({
+  res.status(ErrorCode.NOT_FOUND).json({
     code: ErrorCode.NOT_FOUND,
     status: 'error',
     message: `Resource not found: ${req.originalUrl}`,
